@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentLens — Open Agentic Web Inspector &amp; Trust Badge</title>
+  <link rel="agent-network" type="application/json" href="./agents.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <strong>AgentLens</strong>
+      <span class="pill">Open Agentic Web</span>
+    </div>
+    <div class="topbar-actions">
+      <a href="./agents.json" target="_blank" class="btn btn-ghost">View agents.json</a>
+      <button id="open-settings" class="btn btn-ghost">LLM Settings</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Inspect &amp; Verify Open Agentic Websites</h1>
+      <p>
+        Paste any public website URL (or direct <code>agents.json</code> link) to run a live browser audit,
+        classify action risks, and generate a drop-in trust badge for your site.
+      </p>
+
+      <div class="inspect-bar">
+        <input
+          id="target-url"
+          type="url"
+          placeholder="https://example.com or https://example.com/agents.json"
+          aria-label="Target agentic website URL"
+        />
+        <button id="inspect-btn" class="btn btn-primary">Inspect Site</button>
+        <button id="inspect-self-btn" class="btn btn-secondary">Inspect This Site</button>
+      </div>
+
+      <details class="raw-json-panel">
+        <summary>Or paste raw <code>agents.json</code> (works offline / bypasses CORS)</summary>
+        <textarea id="raw-json" rows="6" placeholder='{ "schema_version": "0.1.0", "network": { ... }, "agents": [ ... ] }'></textarea>
+        <button id="inspect-raw-btn" class="btn btn-secondary">Validate Pasted JSON</button>
+      </details>
+    </section>
+
+    <section id="status-banner" class="status-banner hidden"></section>
+
+    <section id="results" class="results hidden">
+      <div class="summary-grid">
+        <div class="card stat-card">
+          <span class="label">Compatibility Score</span>
+          <strong id="score-value" class="stat-num">--</strong>
+        </div>
+        <div class="card stat-card">
+          <span class="label">Agents Found</span>
+          <strong id="agents-count" class="stat-num">--</strong>
+        </div>
+        <div class="card stat-card">
+          <span class="label">Capabilities</span>
+          <strong id="caps-count" class="stat-num">--</strong>
+        </div>
+        <div class="card stat-card">
+          <span class="label">Highest Action Risk</span>
+          <strong id="risk-level" class="stat-num">--</strong>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h2>Specification Checks</h2>
+          <ul id="checks-list" class="checks-list"></ul>
+        </div>
+
+        <div class="card">
+          <h2>Embeddable Trust Badge</h2>
+          <p class="muted">Drop this snippet onto your site to show visitors and external agents your manifest status.</p>
+          <div id="badge-preview" class="badge-preview"></div>
+          <pre class="code-box"><code id="badge-code"></code></pre>
+          <button id="copy-badge-btn" class="btn btn-primary btn-sm">Copy Embed Code</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Discovered Agents &amp; Capabilities</h2>
+        <div id="agents-list" class="agents-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Optional LLM & Key Configuration Modal -->
+  <dialog id="settings-modal" class="modal">
+    <form method="dialog" class="modal-card">
+      <div class="modal-header">
+        <h2>LLM Configuration (Optional)</h2>
+        <button value="cancel" class="btn btn-ghost" aria-label="Close">✕</button>
+      </div>
+      <p class="muted">
+        Keys stay strictly in your browser's <code>localStorage</code> and are only used if you enable AI-assisted manifest summaries.
+      </p>
+      <label class="field">
+        <span>Provider</span>
+        <select id="llm-provider">
+          <option value="none">None (Deterministic Audit Only)</option>
+          <option value="openai">OpenAI-compatible Endpoint</option>
+          <option value="otari">Mozilla Otari</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>API Endpoint (optional)</span>
+        <input id="llm-endpoint" type="url" placeholder="https://api.openai.com/v1/chat/completions" />
+      </label>
+      <label class="field">
+        <span>API Key</span>
+        <input id="llm-key" type="password" placeholder="sk-..." />
+      </label>
+      <div class="modal-actions">
+        <button id="save-settings-btn" type="button" class="btn btn-primary">Save in Browser</button>
+        <button value="cancel" class="btn btn-ghost">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="./runtime.js"></script>
+</body>
+</html>

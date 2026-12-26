@@ -1,0 +1,54 @@
+{
+  "schema_version": "0.1.0",
+  "network": {
+    "id": "agentlens-inspector",
+    "name": "AgentLens Open Agentic Web Inspector",
+    "description": "Validates open agentic website manifests, classifies action risk levels (read, write, irreversible), and generates embeddable trust badges.",
+    "url": "https://YOUR_USERNAME.github.io/agentlens/",
+    "runtime": "./runtime.js",
+    "license": "MIT",
+    "cors_enabled": true
+  },
+  "agents": [
+    {
+      "id": "manifest-auditor",
+      "name": "Manifest Auditor",
+      "role": "Fetches and inspects a target site's agents.json manifest and verifies required open agentic web fields.",
+      "capabilities": [
+        {
+          "name": "inspect_manifest",
+          "description": "Inspect a remote agents.json URL or raw JSON payload and return a compatibility and risk report.",
+          "action_type": "read",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "target_url": { "type": "string", "description": "URL to an agentic website or direct agents.json file" },
+              "raw_json": { "type": "string", "description": "Optional raw JSON string to validate offline" }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "badge-generator",
+      "name": "Trust Badge Generator",
+      "role": "Generates an embeddable HTML snippet and trust status summary for verified open agentic websites.",
+      "capabilities": [
+        {
+          "name": "generate_badge",
+          "description": "Returns an HTML snippet using trust-badge.js for a verified agentic site.",
+          "action_type": "read",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "site_name": { "type": "string" },
+              "manifest_url": { "type": "string" },
+              "score": { "type": "number" }
+            },
+            "required": ["site_name", "manifest_url", "score"]
+          }
+        }
+      ]
+    }
+  ]
+}
