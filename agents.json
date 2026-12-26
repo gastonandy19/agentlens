@@ -4,7 +4,8 @@
     "id": "agentlens-inspector",
     "name": "AgentLens Open Agentic Web Inspector",
     "description": "Validates open agentic website manifests, classifies action risk levels (read, write, irreversible), and generates embeddable trust badges.",
-    "url": "[https://gastonandy19.github.io/agentlens/](https://gastonandy19.github.io/agentlens/)
+    "url": "  "url": "https://gastonandy19.github.io/agentlens/",
+
 ",
     "runtime": "./runtime.js",
     "license": "MIT",
