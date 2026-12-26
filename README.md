@@ -9,7 +9,4 @@ Starter template for **The Open Agentic Web Challenge** (deadline: January 11, 2
 - `agents.json` — Publicly accessible agent network manifest for this site.
 - `trust-badge.js` — Reusable drop-in widget for other open agentic websites.
 
-## Quick Start
-1. Replace `https://YOUR_USERNAME.github.io/agentlens/` in `agents.json` with your hosted URL.
-2. Push all files to a public GitHub repository and enable **GitHub Pages** (`Settings -> Pages -> Deploy from branch`).
-3. Open your live site and click **Inspect This Site** to verify your own manifest.
+
